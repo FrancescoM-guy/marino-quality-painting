@@ -11,7 +11,7 @@ export const Route = createFileRoute('/services/')({
       {
         name: 'description',
         content:
-          'Interior and exterior painting, deck and fence staining, cabinet refinishing and commercial painting from Acclaimed Painting.',
+          'Interior and exterior painting, deck and fence staining, cabinet refinishing and commercial painting from Marino Quality Painting.',
       },
     ],
   }),
@@ -45,7 +45,7 @@ function ServicesPage() {
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[36px] border-2 border-ink">
                     <Photo
                       photo={service.photo}
-                      alt={`${service.name} project by Acclaimed Painting`}
+                      alt={`${service.name} project by Marino Quality Painting`}
                       widths={[480, 720, 960]}
                       ratio={0.75}
                       sizes="(min-width: 768px) 46vw, 92vw"

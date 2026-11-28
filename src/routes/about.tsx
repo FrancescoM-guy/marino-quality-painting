@@ -11,7 +11,7 @@ export const Route = createFileRoute('/about')({
       {
         name: 'description',
         content:
-          'Meet Acclaimed Painting: a friendly, fully insured crew of residential and commercial painters who obsess over prep and cleanup.',
+          'Meet Marino Quality Painting: a friendly, fully insured crew of residential and commercial painters who obsess over prep and cleanup.',
       },
     ],
   }),
@@ -26,7 +26,7 @@ function AboutPage() {
         eyebrow="Nice to meet you"
         title="Painters with a soft spot for"
         highlight="good color."
-        intro="We started Acclaimed Painting because we were tired of hearing horror stories about no-show contractors and sloppy edges. So we built the crew we would want in our own homes."
+        intro="We started Marino Quality Painting because we were tired of hearing horror stories about no-show contractors and sloppy edges. So we built the crew we would want in our own homes."
       />
 
       <section className="px-5 py-16 sm:py-24">
@@ -36,7 +36,7 @@ function AboutPage() {
             <div className="relative aspect-[16/11] overflow-hidden rounded-[40px] border-2 border-ink">
               <Photo
                 photo="team"
-                alt="The Acclaimed Painting crew smiling with rollers and brushes outside a freshly painted storefront"
+                alt="The Marino Quality Painting crew smiling with rollers and brushes outside a freshly painted storefront"
                 widths={[560, 840, 1200]}
                 ratio={0.6875}
                 sizes="(min-width: 1024px) 580px, 92vw"
@@ -44,7 +44,7 @@ function AboutPage() {
             </div>
             <Sticker
               text="Licensed • Insured • Local • "
-              className="absolute -right-4 -top-10 h-32 w-32 rounded-full border-2 border-ink bg-coral text-cream shadow-[4px_4px_0_#231a14] sm:h-36 sm:w-36"
+              className="absolute -right-4 -top-10 h-32 w-32 rounded-full border-2 border-ink bg-coral text-cream shadow-[4px_4px_0_#12262f] sm:h-36 sm:w-36"
               center={<span className="font-display text-3xl font-extrabold">A+</span>}
             />
           </div>

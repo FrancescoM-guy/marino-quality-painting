@@ -57,11 +57,11 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
           className="h-20 w-20 rise"
           aria-hidden="true"
         >
-          <circle cx="40" cy="40" r="36" fill="#f6b733" stroke="#231a14" strokeWidth="3" />
+          <circle cx="40" cy="40" r="36" fill="#e9b13c" stroke="#12262f" strokeWidth="3" />
           <path
             d="M24 41l11 11 21-24"
             fill="none"
-            stroke="#231a14"
+            stroke="#12262f"
             strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -103,7 +103,7 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
       <input
         type="hidden"
         name="subject"
-        value="New estimate request from acclaimed-painting.com"
+        value="New estimate request from marino-quality-painting.com"
       />
       <p hidden>
         <label>
@@ -121,7 +121,7 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
           </span>
           <div
             role="radiogroup"
-            aria-labeledby="property-type-label"
+            aria-labelledby="property-type-label"
             className="grid grid-cols-2 gap-3"
           >
             {['Residential', 'Commercial'].map((option) => (
@@ -129,7 +129,7 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
                 key={option}
                 className={`flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-ink px-4 py-3 font-bold transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-teal ${
                   propertyType === option
-                    ? 'bg-sun shadow-[3px_3px_0_#231a14]'
+                    ? 'bg-sun shadow-[3px_3px_0_#12262f]'
                     : 'bg-white hover:bg-paper'
                 }`}
               >

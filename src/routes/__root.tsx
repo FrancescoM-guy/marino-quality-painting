@@ -17,7 +17,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title },
       { name: 'description', content: site.description },
-      { name: 'theme-color', content: '#fff8ee' },
+      { name: 'theme-color', content: '#f7f3e8' },
       { property: 'og:site_name', content: site.name },
       { property: 'og:title', content: title },
       { property: 'og:description', content: site.description },

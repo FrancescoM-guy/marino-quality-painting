@@ -1,6 +1,6 @@
-# Acclaimed Painting
+# Marino Quality Painting
 
-The website for **Acclaimed Painting**, a residential and commercial painting company, built to live at [acclaimed-painting.com](https://acclaimed-painting.com). It's bright, bold and friendly: paint-drip section edges, brush-stroke underlines, a rotating "free estimates" sticker, a scrolling ticker, and an interactive "paint the wall" color playground.
+The website for **Marino Quality Painting**, a residential and commercial painting company, built to live at [marino-quality-painting.com](https://marino-quality-painting.com). It's bright, bold and friendly: paint-drip section edges, brush-stroke underlines, a rotating "free estimates" sticker, a scrolling ticker, and an interactive "paint the wall" color playground.
 
 ## Pages
 
@@ -52,7 +52,7 @@ pnpm test         # data sanity tests
 
 ## Custom domain
 
-The site is configured for `https://acclaimed-painting.com` (canonical URL and social metadata). Connect the domain to this Netlify project in the domain settings so it serves from there.
+The site is configured for `https://marino-quality-painting.com` (canonical URL and social metadata). Connect the domain to this Netlify project in the domain settings so it serves from there.
 
 ## Estimate notifications
 

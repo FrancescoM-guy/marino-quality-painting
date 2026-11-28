@@ -20,7 +20,7 @@ export const Route = createFileRoute('/contact')({
       {
         name: 'description',
         content:
-          'Request a free painting estimate from Acclaimed Painting. Residential and commercial, interior and exterior, decks, fences and cabinets.',
+          'Request a free painting estimate from Marino Quality Painting. Residential and commercial, interior and exterior, decks, fences and cabinets.',
       },
     ],
   }),
@@ -72,7 +72,7 @@ function ContactPage() {
                   </span>
                 </>
               )
-              const className = `rise block rounded-[28px] border-2 border-ink p-6 ${card.tone} ${card.href ? 'transition-transform hover:-translate-y-1 hover:rotate-[-1deg] hover:shadow-[5px_5px_0_#231a14] focus-visible:outline-3 focus-visible:outline-teal' : ''}`
+              const className = `rise block rounded-[28px] border-2 border-ink p-6 ${card.tone} ${card.href ? 'transition-transform hover:-translate-y-1 hover:rotate-[-1deg] hover:shadow-[5px_5px_0_#12262f] focus-visible:outline-3 focus-visible:outline-teal' : ''}`
               const style = { animationDelay: `${0.25 + i * 0.07}s` }
               return card.href ? (
                 <a key={card.label} href={card.href} className={className} style={style}>

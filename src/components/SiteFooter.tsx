@@ -13,7 +13,7 @@ export function CtaBand({
 }) {
   return (
     <section className="px-5 py-20">
-      <div className="reveal relative mx-auto max-w-6xl overflow-hidden rounded-[40px] border-2 border-ink bg-coral px-8 py-14 text-white sm:px-14 sm:py-16" style={{ boxShadow: '10px 10px 0 #231a14' }}>
+      <div className="reveal relative mx-auto max-w-6xl overflow-hidden rounded-[40px] border-2 border-ink bg-coral px-8 py-14 text-white sm:px-14 sm:py-16" style={{ boxShadow: '10px 10px 0 #12262f' }}>
         <svg
           viewBox="0 0 200 200"
           aria-hidden="true"
@@ -37,7 +37,7 @@ export function CtaBand({
             <Link
               to="/contact"
               className="btn border-2 border-ink bg-cream text-ink"
-              style={{ boxShadow: '4px 4px 0 #231a14' }}
+              style={{ boxShadow: '4px 4px 0 #12262f' }}
             >
               Book a free estimate <span aria-hidden="true">→</span>
             </Link>
@@ -142,7 +142,7 @@ export function SiteFooter() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>acclaimed-painting.com</p>
+          <p>{site.domain}</p>
         </div>
       </div>
     </footer>

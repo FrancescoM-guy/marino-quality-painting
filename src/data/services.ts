@@ -12,28 +12,28 @@ export const accentClasses: Record<
     text: 'text-coral',
     soft: 'bg-blush',
     softText: 'text-blush',
-    hex: '#ee5a36',
+    hex: '#0b6fb4',
   },
   sun: {
     bg: 'bg-sun',
     text: 'text-sun',
     soft: 'bg-paper',
     softText: 'text-paper',
-    hex: '#f6b733',
+    hex: '#e9b13c',
   },
   teal: {
     bg: 'bg-teal',
     text: 'text-teal',
     soft: 'bg-mint',
     softText: 'text-mint',
-    hex: '#12827c',
+    hex: '#0e7a5f',
   },
   navy: {
     bg: 'bg-navy',
     text: 'text-navy',
     soft: 'bg-mint',
     softText: 'text-mint',
-    hex: '#233a5e',
+    hex: '#0d2b4a',
   },
 }
 

@@ -65,14 +65,14 @@ function ServicePage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-[40px] border-2 border-ink">
               <Photo
                 photo={service.photo}
-                alt={`${service.name} by Acclaimed Painting`}
+                alt={`${service.name} by Marino Quality Painting`}
                 widths={[560, 840, 1200]}
                 ratio={0.75}
                 sizes="(min-width: 1024px) 560px, 92vw"
                 priority
               />
             </div>
-            <div className="absolute -bottom-6 right-6 rounded-2xl border-2 border-ink bg-cream px-5 py-3 shadow-[4px_4px_0_#231a14]">
+            <div className="absolute -bottom-6 right-6 rounded-2xl border-2 border-ink bg-cream px-5 py-3 shadow-[4px_4px_0_#12262f]">
               <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">Typical timeline</p>
               <p className="font-display text-xl font-extrabold">{service.typicalTimeline}</p>
             </div>
@@ -205,7 +205,7 @@ function ServicePage() {
                 <Link
                   to="/services/$serviceId"
                   params={{ serviceId: other.id }}
-                  className="group block overflow-hidden rounded-[28px] border-2 border-ink bg-white transition-transform hover:-translate-y-1 hover:shadow-[6px_6px_0_#231a14] focus-visible:outline-3 focus-visible:outline-teal"
+                  className="group block overflow-hidden rounded-[28px] border-2 border-ink bg-white transition-transform hover:-translate-y-1 hover:shadow-[6px_6px_0_#12262f] focus-visible:outline-3 focus-visible:outline-teal"
                 >
                   <div className="aspect-[16/10] overflow-hidden border-b-2 border-ink">
                     <Photo

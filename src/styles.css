@@ -5,18 +5,18 @@
   --font-sans: 'Figtree', 'Segoe UI', sans-serif;
   --font-hand: 'Caveat', 'Comic Sans MS', cursive;
 
-  --color-cream: #fff8ee;
-  --color-paper: #fdf0dc;
-  --color-ink: #231a14;
-  --color-ink-soft: #5b4d42;
-  --color-coral: #ee5a36;
-  --color-coral-deep: #c8401f;
-  --color-sun: #f6b733;
-  --color-teal: #12827c;
-  --color-teal-deep: #0b5d59;
-  --color-mint: #d3ece6;
-  --color-blush: #ffe2d4;
-  --color-navy: #233a5e;
+  --color-cream: #f7f3e8;
+  --color-paper: #eee3cc;
+  --color-ink: #12262f;
+  --color-ink-soft: #4a6069;
+  --color-coral: #0b6fb4;
+  --color-coral-deep: #b3402a;
+  --color-sun: #e9b13c;
+  --color-teal: #0e7a5f;
+  --color-teal-deep: #0a4a3c;
+  --color-mint: #cbe7d8;
+  --color-blush: #d6e7f4;
+  --color-navy: #0d2b4a;
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-spin-slow: spin 18s linear infinite;

@@ -127,18 +127,25 @@ export function Photo({
   )
 }
 
+/**
+ * React attaches a fiber key to a DOM node only once it has hydrated that node,
+ * so a node without one is still the server's HTML as far as React is concerned.
+ */
+function isHydrated(node: Element) {
+  return Object.keys(node).some((key) => key.startsWith('__reactFiber$'))
+}
+
 /** Adds `is-visible` to `.reveal` elements as they scroll into view. */
 export function RevealObserver() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
 
   useEffect(() => {
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)'),
-    )
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'))
-      return
-    }
+    // Adding a class to a node React has not hydrated yet leaves the DOM holding
+    // something React's own render never produced, and React reports it as a
+    // hydration mismatch. So only observe nodes that are already hydrated, and
+    // come back on the next frame for any that are still on their way.
+    if (!('IntersectionObserver' in window)) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -150,8 +157,34 @@ export function RevealObserver() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+
+    let frame = 0
+    const started = performance.now()
+
+    const scan = () => {
+      const pending = Array.from(
+        document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)'),
+      )
+      pending.forEach((el) => {
+        if (isHydrated(el)) observer.observe(el)
+      })
+      if (
+        pending.some((el) => !isHydrated(el)) &&
+        performance.now() - started < 2000
+      ) {
+        frame = requestAnimationFrame(scan)
+      } else {
+        // Hydration should be long done by now; anything left over still gets
+        // watched rather than staying invisible forever.
+        pending.forEach((el) => observer.observe(el))
+      }
+    }
+
+    frame = requestAnimationFrame(scan)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
   }, [pathname])
 
   return null

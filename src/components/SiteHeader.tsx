@@ -15,7 +15,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         className="h-11 w-11 shrink-0 transition-transform duration-300 group-hover:-rotate-12"
         aria-hidden="true"
       >
-        <rect x="6" y="6" width="30" height="16" rx="5" fill="#ee5a36" />
+        <rect x="6" y="6" width="30" height="16" rx="5" fill="#0b6fb4" />
         <rect
           x="6"
           y="6"
@@ -23,31 +23,31 @@ export function Logo({ light = false }: { light?: boolean }) {
           height="16"
           rx="5"
           fill="none"
-          stroke={light ? '#fff8ee' : '#231a14'}
+          stroke={light ? '#f7f3e8' : '#12262f'}
           strokeWidth="2.5"
         />
         <path
           d="M36 14h5v10H22v6"
           fill="none"
-          stroke={light ? '#fff8ee' : '#231a14'}
+          stroke={light ? '#f7f3e8' : '#12262f'}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <rect x="19" y="30" width="6" height="13" rx="2" fill="#f6b733" />
+        <rect x="19" y="30" width="6" height="13" rx="2" fill="#e9b13c" />
         <path
           d="M12 22v4c0 2 3 2 3 0v-4M26 22v6c0 2 3 2 3 0v-6"
-          fill="#ee5a36"
+          fill="#0b6fb4"
         />
       </svg>
       <span className="leading-none">
         <span
           className={`block font-display text-2xl font-extrabold tracking-tight ${light ? 'text-cream' : 'text-ink'}`}
         >
-          Acclaimed
+          Marino
         </span>
         <span className="block font-hand text-xl text-coral -mt-0.5">
-          Painting Co.
+          Quality Painting Co.
         </span>
       </span>
     </Link>

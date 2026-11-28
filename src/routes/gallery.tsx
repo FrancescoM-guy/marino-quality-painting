@@ -13,7 +13,7 @@ export const Route = createFileRoute('/gallery')({
       {
         name: 'description',
         content:
-          'Before-you-know-it transformations: interiors, exteriors, decks, cabinets and commercial spaces painted by Acclaimed Painting.',
+          'Before-you-know-it transformations: interiors, exteriors, decks, cabinets and commercial spaces painted by Marino Quality Painting.',
       },
     ],
   }),
@@ -87,7 +87,7 @@ function GalleryPage() {
                 }}
                 className={`rounded-full border-2 border-ink px-5 py-2 font-bold transition-all focus-visible:outline-3 focus-visible:outline-teal ${
                   filter === option
-                    ? 'bg-ink text-cream shadow-[3px_3px_0_#ee5a36]'
+                    ? 'bg-ink text-cream shadow-[3px_3px_0_#0b6fb4]'
                     : 'bg-white hover:-translate-y-0.5 hover:bg-sun'
                 }`}
               >
@@ -109,7 +109,7 @@ function GalleryPage() {
                 <button
                   type="button"
                   onClick={() => setActive(index)}
-                  className="group block w-full overflow-hidden rounded-[28px] border-2 border-ink bg-white text-left transition-transform hover:-translate-y-1 hover:rotate-[-0.5deg] hover:shadow-[6px_6px_0_#231a14] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-teal"
+                  className="group block w-full overflow-hidden rounded-[28px] border-2 border-ink bg-white text-left transition-transform hover:-translate-y-1 hover:rotate-[-0.5deg] hover:shadow-[6px_6px_0_#12262f] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-teal"
                 >
                   <div
                     className={`overflow-hidden border-b-2 border-ink ${item.tall ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}

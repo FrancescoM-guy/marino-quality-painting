@@ -25,7 +25,7 @@ function Stars() {
         <svg key={i} viewBox="0 0 20 20" className="h-5 w-5">
           <path
             fill="currentColor"
-            stroke="#231a14"
+            stroke="#12262f"
             strokeWidth="1.2"
             d="M10 1.8l2.5 5.3 5.7.7-4.2 3.9 1.1 5.7L10 14.6l-5.1 2.8 1.1-5.7L1.8 7.8l5.7-.7z"
           />
@@ -67,7 +67,7 @@ function HomePage() {
               className="rise mt-8 max-w-xl text-lg text-ink-soft sm:text-xl"
               style={{ animationDelay: '0.16s' }}
             >
-              Acclaimed Painting is a friendly crew of residential and
+              Marino Quality Painting is a friendly crew of residential and
               commercial painters. Interiors, exteriors, decks, cabinets and
               storefronts, all done with obsessive prep and a spotless cleanup.
             </p>
@@ -102,7 +102,7 @@ function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[44px] border-2 border-ink sm:aspect-[5/5.4]">
               <Photo
                 photo="hero"
-                alt="Smiling Acclaimed Painting painter rolling a bold coral color onto a living room wall"
+                alt="Smiling Marino Quality Painting painter rolling a bold coral color onto a living room wall"
                 widths={[480, 720, 960, 1200]}
                 sizes="(min-width: 1024px) 560px, 92vw"
                 className="object-[72%_center]"
@@ -111,22 +111,22 @@ function HomePage() {
             </div>
             <Sticker
               text="Free estimates • 5-yr warranty • "
-              className="absolute -bottom-10 -left-6 h-36 w-36 rounded-full border-2 border-ink bg-sun text-ink shadow-[4px_4px_0_#231a14] sm:-left-12 sm:h-40 sm:w-40"
+              className="absolute -bottom-10 -left-6 h-36 w-36 rounded-full border-2 border-ink bg-sun text-ink shadow-[4px_4px_0_#12262f] sm:-left-12 sm:h-40 sm:w-40"
               center={
                 <svg viewBox="0 0 40 40" className="h-12 w-12" aria-hidden="true">
-                  <path d="M8 8h20v10H8z" fill="#ee5a36" stroke="#231a14" strokeWidth="2.5" strokeLinejoin="round" />
-                  <path d="M28 13h4v8H18v5" fill="none" stroke="#231a14" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <rect x="15.5" y="26" width="5" height="10" rx="1.5" fill="#231a14" />
+                  <path d="M8 8h20v10H8z" fill="#0b6fb4" stroke="#12262f" strokeWidth="2.5" strokeLinejoin="round" />
+                  <path d="M28 13h4v8H18v5" fill="none" stroke="#12262f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <rect x="15.5" y="26" width="5" height="10" rx="1.5" fill="#12262f" />
                 </svg>
               }
             />
-            <div className="absolute -right-2 top-8 animate-wobble rounded-2xl border-2 border-ink bg-cream px-4 py-3 shadow-[4px_4px_0_#231a14] sm:-right-8">
+            <div className="absolute -right-2 top-8 animate-wobble rounded-2xl border-2 border-ink bg-cream px-4 py-3 shadow-[4px_4px_0_#12262f] sm:-right-8">
               <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">
                 Today’s color
               </p>
               <p className="flex items-center gap-2 font-display text-lg font-extrabold">
                 <span className="h-4 w-4 rounded-full border-2 border-ink bg-coral" />
-                Bold Coral
+                Harbor Blue
               </p>
             </div>
           </div>
@@ -150,7 +150,7 @@ function HomePage() {
       </div>
 
       {/* Services */}
-      <section className="px-5 pb-10 pt-24 sm:pt-32" aria-labeledby="services-heading">
+      <section className="px-5 pb-10 pt-24 sm:pt-32" aria-labelledby="services-heading">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
@@ -262,7 +262,7 @@ function HomePage() {
               <Link
                 to="/services/$serviceId"
                 params={{ serviceId: 'commercial' }}
-                className="btn border-2 border-ink bg-teal text-cream shadow-[4px_4px_0_#231a14]"
+                className="btn border-2 border-ink bg-teal text-cream shadow-[4px_4px_0_#12262f]"
               >
                 Commercial services
               </Link>
@@ -272,7 +272,7 @@ function HomePage() {
       </section>
 
       {/* Process + stats */}
-      <section className="relative bg-teal text-cream" aria-labeledby="process-heading">
+      <section className="relative bg-teal text-cream" aria-labelledby="process-heading">
         <DripEdge className="-mt-px bg-teal text-cream" />
         <div className="mx-auto max-w-6xl px-5 pb-24 pt-10">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
@@ -300,7 +300,7 @@ function HomePage() {
               {steps.map((step, i) => (
                 <li
                   key={step.n}
-                  className={`reveal rounded-[28px] border-2 border-ink bg-cream p-7 text-ink shadow-[6px_6px_0_#231a14] ${i % 2 === 1 ? 'sm:translate-y-10' : ''}`}
+                  className={`reveal rounded-[28px] border-2 border-ink bg-cream p-7 text-ink shadow-[6px_6px_0_#12262f] ${i % 2 === 1 ? 'sm:translate-y-10' : ''}`}
                   style={{ transitionDelay: `${i * 0.08}s` }}
                 >
                   <span className={`font-display text-6xl font-extrabold ${['text-coral', 'text-sun', 'text-teal', 'text-navy'][i]}`}>
@@ -317,7 +317,7 @@ function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="px-5 pt-16 pb-4" aria-labeledby="reviews-heading">
+      <section className="px-5 pt-16 pb-4" aria-labelledby="reviews-heading">
         <div className="mx-auto max-w-6xl">
           <Eyebrow className="reveal">Kind words</Eyebrow>
           <h2 id="reviews-heading" className="reveal mt-3 max-w-2xl text-4xl font-extrabold sm:text-6xl">

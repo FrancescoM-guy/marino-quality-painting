@@ -62,12 +62,12 @@ export const testimonials = [
 ]
 
 export const wallColors = [
-  { name: 'Bold Coral', hex: '#ee5a36' },
-  { name: 'Sunflower', hex: '#f6b733' },
-  { name: 'Lagoon Teal', hex: '#12827c' },
-  { name: 'Midnight Navy', hex: '#233a5e' },
+  { name: 'Harbor Blue', hex: '#0b6fb4' },
+  { name: 'Brass Sun', hex: '#e9b13c' },
+  { name: 'Sea Glass', hex: '#0e7a5f' },
+  { name: 'Deep Navy', hex: '#0d2b4a' },
   { name: 'Sage Porch', hex: '#9bb08f' },
-  { name: 'Blush Plaster', hex: '#f2b8a2' },
+  { name: 'Clay Plaster', hex: '#f2b8a2' },
 ]
 
 export type GalleryCategory =

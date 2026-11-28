@@ -1,6 +1,6 @@
-# AGENTS.md: Acclaimed Painting
+# AGENTS.md: Marino Quality Painting
 
-Marketing site for a residential and commercial painting company (target domain: acclaimed-painting.com). TanStack Start + React 19 + Tailwind v4, deployed on Netlify. There is no backend code: the only dynamic feature is the estimate request form, which goes through Netlify Forms.
+Marketing site for a residential and commercial painting company (target domain: marino-quality-painting.com). TanStack Start + React 19 + Tailwind v4, deployed on Netlify. There is no backend code: the only dynamic feature is the estimate request form, which goes through Netlify Forms.
 
 ## Key directories
 
@@ -17,7 +17,8 @@ Marketing site for a residential and commercial painting company (target domain:
 - **Motion**: `.rise` = on-load staggered entrance (use `animationDelay`). `.reveal` = scroll-in, toggled by `RevealObserver` in the root (re-scans on pathname change). Don't put `.reveal` on an element that also has its own hover `transform`. Wrap it instead. Tailwind v4 `rotate-*` / `translate-*` / `scale-*` use individual CSS properties, so they coexist with `.reveal`'s `transform`.
 - **Forms**: `QuoteForm` POSTs URL-encoded data to `/__forms.html` (not `/`, which is the SSR catch-all). Field names must match `public/__forms.html` exactly; update both together. The form rejects the unprocessed registration HTML, so local Vite shows the error state, not false success. `.netlify/features/netlify-forms` marks form detection for enablement.
 - **Contact search param**: `/contact?service=<serviceId>` preselects a service; `validateSearch` drops unknown ids.
-- **Palette**: cream `#fff8ee`, ink `#231a14`, coral, sun, teal, navy, mint, blush, paper (see `@theme` in `styles.css`). Display font Bricolage Grotesque, body Figtree, handwritten accents Caveat.
+- **Palette**: marine, but the token *names* are legacy — `coral` is the primary ocean blue `#0b6fb4`, not a red. cream `#f7f3e8`, ink `#12262f`, sun `#e9b13c`, teal `#0e7a5f`, navy `#0d2b4a`, mint, blush, paper (see `@theme` in `styles.css`). Display font Bricolage Grotesque, body Figtree, handwritten accents Caveat.
+- **Netlify plugin is build-only**: `vite.config.ts` loads `@netlify/vite-plugin-tanstack-start` only when `NETLIFY` is set, because its module chain crashes a sandboxed dev server. The same file adds a dev-only middleware that answers `/.netlify/images` from `public/img`, so photos render locally. Don't make either unconditional.
 - **Sample content**: testimonials, stats, phone number (a fictional 555 number) and gallery locations are placeholders for the owner to replace. Keep them in `src/data/` only.
 - Spelling is US English.
 
