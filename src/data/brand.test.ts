@@ -20,8 +20,9 @@ describe('brand', () => {
     expect(site.name).toBe('Marino Quality Painting')
     expect(site.url).toBe('https://marino-quality-painting.com')
     expect(site.domain).toBe('marino-quality-painting.com')
-    expect(site.email).toBe('hello@marino-quality-painting.com')
-    expect(site.phoneHref).toBe('tel:+15550142280')
+    expect(site.email).toBe('marinoqualitypainting@gmail.com')
+    expect(site.phoneHref).toBe('tel:+17349042097')
+    expect(site.phone).toBe('(734) 904-2097')
   })
 
   it('keeps the estimate form pointed at the registered form name', () => {

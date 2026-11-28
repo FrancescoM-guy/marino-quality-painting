@@ -6,11 +6,10 @@ export const site = {
     'Marino Quality Painting brings careful prep and bold color to homes and businesses: interior and exterior painting, deck and fence staining, cabinet refinishing, and commercial repaints.',
   url: 'https://marino-quality-painting.com',
   domain: 'marino-quality-painting.com',
-  // Contact details: replace these with the business's real details.
-  phone: '(555) 014-2280',
-  phoneHref: 'tel:+15550142280',
-  email: 'hello@marino-quality-painting.com',
-  hours: 'Mon–Sat, 7:30am – 6pm',
+  phone: '(734) 904-2097',
+  phoneHref: 'tel:+17349042097',
+  email: 'marinoqualitypainting@gmail.com',
+  hours: "Every day — exterior while the sun's up, interior until the project's done",
   serviceArea: 'Serving homes and businesses across the metro area',
 }
 
