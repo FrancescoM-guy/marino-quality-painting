@@ -58,7 +58,10 @@ const config = defineConfig({
   resolve: { tsconfigPaths: true },
   // Lovable's server runtime cannot resolve npm packages after deployment.
   // Include React and every other dependency in the server bundle.
-  ssr: { noExternal: true },
+  // Lovable runs the server on Cloudflare Workers, where bundled CommonJS
+  // `require('crypto')` shims crash at startup. Pick the worker builds of
+  // React and friends instead. Netlify runs Node, so it keeps the default.
+  ssr: { noExternal: true, ...(NETLIFY_BUILD ? {} : { target: 'webworker' as const }) },
   plugins: [
     ...(NETLIFY_BUILD ? [] : [localImageCdn()]),
     tailwindcss(),
