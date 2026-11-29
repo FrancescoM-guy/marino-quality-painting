@@ -19,6 +19,7 @@ Marketing site for a residential and commercial painting company (target domain:
 - **Contact search param**: `/contact?service=<serviceId>` preselects a service; `validateSearch` drops unknown ids.
 - **Palette**: marine, but the token *names* are legacy — `coral` is the primary ocean blue `#0b6fb4`, not a red. cream `#f7f3e8`, ink `#12262f`, sun `#e9b13c`, teal `#0e7a5f`, navy `#0d2b4a`, mint, blush, paper (see `@theme` in `styles.css`). Display font Bricolage Grotesque, body Figtree, handwritten accents Caveat.
 - **Netlify plugin is build-only**: `vite.config.ts` loads `@netlify/vite-plugin-tanstack-start` only when `NETLIFY` is set, because its module chain crashes a sandboxed dev server. The same file adds a dev-only middleware that answers `/.netlify/images` from `public/img`, so photos render locally. Don't make either unconditional.
+- **Bundle server dependencies**: keep `ssr.noExternal: true` in Vite so Lovable deployments include npm dependencies rather than attempting unsupported runtime package resolution.
 - **Sample content**: testimonials, stats and gallery locations are placeholders for the owner to replace. The phone, email and hours in `src/data/site.ts` are the business's real ones. Keep all of it in `src/data/` only.
 - Spelling is US English.
 

@@ -8,7 +8,7 @@
 - [x] Fix invalid `aria-labeledby` attributes and the hydration mismatch
 - [x] Brand test added and passing; every page checked in a browser
 - [x] Commit so the GitHub sync carries the new code
+- [x] Verify dependency packaging configuration and all ten pages in the local preview; seven tests pass.
 
 ## Open
-- [ ] Real contact details: phone, email and hours are still placeholders
-      (marino-quality-painting.com could not be reached from here)
+- [ ] Publish the fix to the live website (requires Publish changes).

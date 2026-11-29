@@ -56,6 +56,9 @@ function localImageCdn(): Plugin {
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // Lovable's server runtime cannot resolve npm packages after deployment.
+  // Include React and every other dependency in the server bundle.
+  ssr: { noExternal: true },
   plugins: [
     ...(NETLIFY_BUILD ? [] : [localImageCdn()]),
     tailwindcss(),
