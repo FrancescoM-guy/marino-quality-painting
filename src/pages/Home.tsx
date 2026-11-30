@@ -1,5 +1,5 @@
 import { site } from '../data/site'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { usePageTitle } from '../components/usePageTitle'
 import { ColorPlayground } from '../components/ColorPlayground'
 import { CtaBand } from '../components/SiteFooter'
