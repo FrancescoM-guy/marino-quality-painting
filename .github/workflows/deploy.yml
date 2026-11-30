@@ -29,9 +29,9 @@ jobs:
         with:
           node-version: "22"
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm install
       - name: Build
-        run: pnpm build
+        run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
