@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { usePageTitle } from '../components/usePageTitle'
 import { useEffect, useRef, useState } from 'react'
 import { CtaBand } from '../components/SiteFooter'
 import { PageHero, Photo } from '../components/ui'
@@ -6,19 +6,6 @@ import { gallery, type GalleryCategory } from '../data/content'
 import { cdn } from '../data/images'
 import { site } from '../data/site'
 
-export const Route = createFileRoute('/gallery')({
-  head: () => ({
-    meta: [
-      { title: `Our Work | ${site.name}` },
-      {
-        name: 'description',
-        content:
-          'Before-you-know-it transformations: interiors, exteriors, decks, cabinets and commercial spaces painted by Marino Quality Painting.',
-      },
-    ],
-  }),
-  component: GalleryPage,
-})
 
 const filters: ('All' | GalleryCategory)[] = [
   'All',
@@ -29,7 +16,8 @@ const filters: ('All' | GalleryCategory)[] = [
   'Commercial',
 ]
 
-function GalleryPage() {
+export default function GalleryPage() {
+  usePageTitle(`Our Work | ${site.name}`)
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
   const [active, setActive] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)

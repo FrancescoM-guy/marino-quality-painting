@@ -21,7 +21,7 @@ Every service page includes what's included, highlights, FAQs and its own estima
 
 ## Technology
 
-- [TanStack Start](https://tanstack.com/start) with React 19 and file-based routing
+- Vite + React 19 + React Router (client-side SPA)
 - Tailwind CSS v4 (theme tokens in `src/styles.css`)
 - **Netlify Forms** for estimate requests (no backend code or database)
 - **Netlify Image CDN** to resize and serve photography as WebP
@@ -34,7 +34,7 @@ Every service page includes what's included, highlights, FAQs and its own estima
 pnpm install
 pnpm dev          # Vite on http://localhost:3000
 # or, to emulate Netlify features such as the Image CDN:
-netlify dev
+npm run dev
 ```
 
 Form submissions are only processed on a deployed Netlify site. Locally the form shows its error state instead of pretending to send.

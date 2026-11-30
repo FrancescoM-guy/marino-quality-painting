@@ -1,24 +1,13 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { CtaBand } from '../../components/SiteFooter'
-import { PageHero, Photo } from '../../components/ui'
-import { accentClasses, services } from '../../data/services'
-import { site } from '../../data/site'
+import { Link } from 'react-router-dom'
+import { usePageTitle } from '../components/usePageTitle'
+import { CtaBand } from '../components/SiteFooter'
+import { PageHero, Photo } from '../components/ui'
+import { accentClasses, services } from '../data/services'
+import { site } from '../data/site'
 
-export const Route = createFileRoute('/services/')({
-  head: () => ({
-    meta: [
-      { title: `Painting Services | ${site.name}` },
-      {
-        name: 'description',
-        content:
-          'Interior and exterior painting, deck and fence staining, cabinet refinishing and commercial painting from Marino Quality Painting.',
-      },
-    ],
-  }),
-  component: ServicesPage,
-})
 
-function ServicesPage() {
+export default function ServicesPage() {
+  usePageTitle(`Painting Services | ${site.name}`)
   return (
     <>
       <PageHero
@@ -71,15 +60,13 @@ function ServicesPage() {
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Link
-                      to="/services/$serviceId"
-                      params={{ serviceId: service.id }}
+                      to={`/services/${service.id}`}
                       className="btn-primary"
                     >
                       Learn more <span aria-hidden="true">→</span>
                     </Link>
                     <Link
-                      to="/contact"
-                      search={{ service: service.id }}
+                      to={`/contact?service=${service.id}`}
                       className="btn-ghost"
                     >
                       Get a quote

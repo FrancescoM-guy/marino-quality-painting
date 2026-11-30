@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react'
-import { useRouterState } from '@tanstack/react-router'
+import { useLocation } from 'react-router-dom'
 import { cdn, srcSet, type PhotoKey } from '../data/images'
 
 /** Hand-drawn brush underline. Inherits color from `currentColor`. */
@@ -137,7 +137,7 @@ function isHydrated(node: Element) {
 
 /** Adds `is-visible` to `.reveal` elements as they scroll into view. */
 export function RevealObserver() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const pathname = useLocation().pathname
 
   useEffect(() => {
     // Adding a class to a node React has not hydrated yet leaves the DOM holding

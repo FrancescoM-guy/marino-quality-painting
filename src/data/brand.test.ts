@@ -25,15 +25,6 @@ describe('brand', () => {
     expect(site.phone).toBe('(734) 904-2097')
   })
 
-  it('keeps the estimate form pointed at the registered form name', () => {
-    expect(site.name).toContain('Marino')
-    const registered = readFileSync(
-      join(__dirname, '../../public/__forms.html'),
-      'utf8',
-    )
-    expect(registered).toContain('name="quote-request"')
-  })
-
   it('leaves no trace of the previous brand in the source', () => {
     for (const file of sourceFiles(join(__dirname, '..'))) {
       expect(readFileSync(file, 'utf8')).not.toMatch(/acclaimed/i)

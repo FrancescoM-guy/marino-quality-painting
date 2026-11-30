@@ -1,4 +1,4 @@
-import { Link, useRouterState } from '@tanstack/react-router'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { services } from '../data/services'
 import { site } from '../data/site'
@@ -59,7 +59,7 @@ const navLinkClass =
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const pathname = useLocation().pathname
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -96,24 +96,22 @@ export function SiteHeader() {
 
         <ul className="hidden items-center gap-1 lg:flex">
           <li className="group relative">
-            <Link
+            <NavLink
               to="/services"
-              className={navLinkClass}
-              activeProps={{ className: 'bg-mint' }}
+              className={({ isActive }) => `${navLinkClass} ${isActive ? 'bg-mint' : ''}`}
               aria-haspopup="true"
             >
               Services
               <span aria-hidden="true" className="ml-1 inline-block transition-transform group-hover:rotate-180">
                 ▾
               </span>
-            </Link>
+            </NavLink>
             <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <ul className="card-pop w-72 p-2">
                 {services.map((service) => (
                   <li key={service.id}>
                     <Link
-                      to="/services/$serviceId"
-                      params={{ serviceId: service.id }}
+                      to={`/services/${service.id}`}
                       className="block rounded-2xl px-4 py-3 hover:bg-paper focus-visible:bg-paper focus-visible:outline-none"
                     >
                       <span className="block font-bold">{service.name}</span>
@@ -127,41 +125,36 @@ export function SiteHeader() {
             </div>
           </li>
           <li>
-            <Link
-              to="/services/$serviceId"
-              params={{ serviceId: 'commercial' }}
-              className={navLinkClass}
-              activeProps={{ className: 'bg-mint' }}
+            <NavLink
+              to={`/services/${'commercial'}`}
+              className={({ isActive }) => `${navLinkClass} ${isActive ? 'bg-mint' : ''}`}
             >
               Commercial
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/gallery"
-              className={navLinkClass}
-              activeProps={{ className: 'bg-mint' }}
+              className={({ isActive }) => `${navLinkClass} ${isActive ? 'bg-mint' : ''}`}
             >
               Our Work
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/about"
-              className={navLinkClass}
-              activeProps={{ className: 'bg-mint' }}
+              className={({ isActive }) => `${navLinkClass} ${isActive ? 'bg-mint' : ''}`}
             >
               About
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/contact"
-              className={navLinkClass}
-              activeProps={{ className: 'bg-mint' }}
+              className={({ isActive }) => `${navLinkClass} ${isActive ? 'bg-mint' : ''}`}
             >
               Contact
-            </Link>
+            </NavLink>
           </li>
         </ul>
 
@@ -211,8 +204,7 @@ export function SiteHeader() {
                 style={{ animationDelay: `${index * 0.04}s` }}
               >
                 <Link
-                  to="/services/$serviceId"
-                  params={{ serviceId: service.id }}
+                  to={`/services/${service.id}`}
                   className="flex items-center justify-between rounded-2xl px-4 py-3 font-display text-2xl font-bold hover:bg-paper"
                 >
                   {service.name}

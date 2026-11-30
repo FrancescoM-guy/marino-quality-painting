@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { services } from '../data/services'
-import { quoteForm } from '../data/site'
+import { site } from '../data/site'
 
 type State = 'idle' | 'pending' | 'success' | 'error'
 
@@ -19,30 +19,33 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
   const [firstName, setFirstName] = useState('')
   const pending = useRef(false)
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current || state === 'success') return
     const form = event.currentTarget
-    const body = new URLSearchParams()
-    new FormData(form).forEach((value, key) => body.append(key, String(value)))
-    setFirstName(String(body.get('name') ?? '').split(' ')[0])
-    pending.current = true
-    setState('pending')
+    const data = new FormData(form)
+    if (data.get('bot-field')) return
+    const get = (key: string) => String(data.get(key) ?? '').trim()
+    setFirstName(get('name').split(' ')[0])
+    const lines = [
+      `Property type: ${get('property-type')}`,
+      `Name: ${get('name')}`,
+      `Email: ${get('email')}`,
+      `Phone: ${get('phone') || '-'}`,
+      `Address/ZIP: ${get('address')}`,
+      `Service: ${get('service')}`,
+      `Timeline: ${get('timeline')}`,
+      '',
+      get('message'),
+    ]
     try {
-      const response = await fetch(quoteForm.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-        signal: AbortSignal.timeout(15000),
-      })
-      if (!response.ok || /\bdata-netlify\s*=/i.test(await response.text()))
-        throw new Error('Quote request was not accepted')
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
+        `Estimate request from ${get('name')}`,
+      )}&body=${encodeURIComponent(lines.join('\n'))}`
       setState('success')
       form.reset()
     } catch {
       setState('error')
-    } finally {
-      pending.current = false
     }
   }
 
@@ -68,11 +71,11 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
           />
         </svg>
         <h3 className="mt-6 text-4xl font-extrabold">
-          Thanks{firstName ? `, ${firstName}` : ''}! Your request is in.
+          Thanks{firstName ? `, ${firstName}` : ''}! Your email is ready.
         </h3>
         <p className="mt-3 max-w-lg text-lg text-ink-soft">
-          A project lead will reach out within one business day to set up your
-          free walkthrough. Start collecting color inspiration in the meantime.
+          Your email app opened with your request filled in. Just press send and
+          we'll reach out within one business day to set up your free walkthrough.
         </p>
         <button
           type="button"
@@ -87,11 +90,7 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
 
   return (
     <form
-      name={quoteForm.name}
-      method="POST"
-      action={quoteForm.endpoint}
-      data-netlify="true"
-      netlify-honeypot="bot-field"
+      name="quote-request"
       onSubmit={submit}
       aria-busy={state === 'pending'}
       onChange={() => {
@@ -99,12 +98,6 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
       }}
       className="card-pop p-6 sm:p-10"
     >
-      <input type="hidden" name="form-name" value={quoteForm.name} />
-      <input
-        type="hidden"
-        name="subject"
-        value="New estimate request from marino-quality-painting.com"
-      />
       <p hidden>
         <label>
           Leave this empty
@@ -293,8 +286,7 @@ export function QuoteForm({ defaultService = '' }: { defaultService?: string }) 
           role="alert"
           className="mt-6 rounded-2xl border-2 border-coral-deep bg-blush px-4 py-3 font-semibold text-coral-deep"
         >
-          We couldn’t confirm your request was sent. Your details are still
-          here, so please try again, or give us a call.
+          We couldn’t open your email app. Please email or call us directly.
         </p>
       )}
     </form>

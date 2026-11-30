@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from 'react-router-dom'
 import { services } from '../data/services'
 import { site } from '../data/site'
 import { DripEdge } from './ui'
@@ -76,8 +76,7 @@ export function SiteFooter() {
             {services.map((service) => (
               <li key={service.id}>
                 <Link
-                  to="/services/$serviceId"
-                  params={{ serviceId: service.id }}
+                  to={`/services/${service.id}`}
                   className="hover:text-sun hover:underline"
                 >
                   {service.name}

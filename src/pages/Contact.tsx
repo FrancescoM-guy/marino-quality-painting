@@ -1,31 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { useSearchParams } from 'react-router-dom'
+import { usePageTitle } from '../components/usePageTitle'
 import { QuoteForm } from '../components/QuoteForm'
 import { Eyebrow, PageHero } from '../components/ui'
 import { findService } from '../data/services'
 import { site } from '../data/site'
 
-type ContactSearch = { service?: string }
 
-export const Route = createFileRoute('/contact')({
-  validateSearch: (search: Record<string, unknown>): ContactSearch => {
-    const service =
-      typeof search.service === 'string' && findService(search.service)
-        ? search.service
-        : undefined
-    return service ? { service } : {}
-  },
-  head: () => ({
-    meta: [
-      { title: `Contact & Free Estimates | ${site.name}` },
-      {
-        name: 'description',
-        content:
-          'Request a free painting estimate from Marino Quality Painting. Residential and commercial, interior and exterior, decks, fences and cabinets.',
-      },
-    ],
-  }),
-  component: ContactPage,
-})
 
 const contactCards = [
   {
@@ -43,8 +23,11 @@ const contactCards = [
   { label: 'Hours', value: site.hours, tone: 'bg-blush' },
 ]
 
-function ContactPage() {
-  const { service } = Route.useSearch()
+export default function ContactPage() {
+  usePageTitle(`Contact & Free Estimates | ${site.name}`)
+  const [params] = useSearchParams()
+  const requested = params.get('service') ?? ''
+  const service = findService(requested) ? requested : undefined
   return (
     <>
       <PageHero

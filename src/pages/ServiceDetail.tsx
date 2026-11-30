@@ -1,32 +1,19 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { QuoteForm } from '../../components/QuoteForm'
-import { DripEdge, Eyebrow, PaintStroke, Photo } from '../../components/ui'
-import { steps } from '../../data/content'
-import { accentClasses, findService, services } from '../../data/services'
-import { site } from '../../data/site'
+import { Link, useParams } from 'react-router-dom'
+import { NotFoundPage } from '../components/NotFoundPage'
+import { usePageTitle } from '../components/usePageTitle'
+import { QuoteForm } from '../components/QuoteForm'
+import { DripEdge, Eyebrow, PaintStroke, Photo } from '../components/ui'
+import { steps } from '../data/content'
+import { accentClasses, findService, services } from '../data/services'
+import { site } from '../data/site'
 
-export const Route = createFileRoute('/services/$serviceId')({
-  loader: ({ params }) => {
-    const service = findService(params.serviceId)
-    if (!service) throw notFound()
-    return service
-  },
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          meta: [
-            { title: `${loaderData.name} | ${site.name}` },
-            { name: 'description', content: `${loaderData.short} ${loaderData.intro.split('. ')[0]}.` },
-            { property: 'og:title', content: `${loaderData.name} | ${site.name}` },
-            { property: 'og:description', content: loaderData.short },
-          ],
-        }
-      : {},
-  component: ServicePage,
-})
 
-function ServicePage() {
-  const service = Route.useLoaderData()
+export default function ServicePage() {
+  const { serviceId = '' } = useParams()
+  const found = findService(serviceId)
+  usePageTitle(found ? `${found.name} | ${site.name}` : `Page not found | ${site.name}`)
+  if (!found) return <NotFoundPage />
+  const service = found
   const accent = accentClasses[service.accent]
   const others = services.filter((s) => s.id !== service.id)
   const onDarkAccent = service.accent !== 'sun'
@@ -203,8 +190,7 @@ function ServicePage() {
             {others.map((other) => (
               <li key={other.id}>
                 <Link
-                  to="/services/$serviceId"
-                  params={{ serviceId: other.id }}
+                  to={`/services/${other.id}`}
                   className="group block overflow-hidden rounded-[28px] border-2 border-ink bg-white transition-transform hover:-translate-y-1 hover:shadow-[6px_6px_0_#12262f] focus-visible:outline-3 focus-visible:outline-teal"
                 >
                   <div className="aspect-[16/10] overflow-hidden border-b-2 border-ink">

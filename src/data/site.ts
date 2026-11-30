@@ -12,8 +12,3 @@ export const site = {
   hours: "Every day — exterior while the sun's up, interior until the project's done",
   serviceArea: 'Serving homes and businesses across the metro area',
 }
-
-export const quoteForm = {
-  name: 'quote-request',
-  endpoint: '/__forms.html',
-}

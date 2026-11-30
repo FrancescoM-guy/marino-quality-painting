@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from '@tanstack/react-router'
+import { Link } from 'react-router-dom'
 import { wallColors } from '../data/content'
 import { Eyebrow } from './ui'
 
@@ -141,8 +141,7 @@ export function ColorPlayground() {
 
           <div className="reveal mt-10">
             <Link
-              to="/contact"
-              search={{ service: 'interior' }}
+              to={`/contact?service=${'interior'}`}
               className="btn-primary"
             >
               Book a free color consult <span aria-hidden="true">→</span>

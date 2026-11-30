@@ -1,11 +1,12 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { site } from '../data/site'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { usePageTitle } from '../components/usePageTitle'
 import { ColorPlayground } from '../components/ColorPlayground'
 import { CtaBand } from '../components/SiteFooter'
 import { DripEdge, Eyebrow, PaintStroke, Photo, Sticker } from '../components/ui'
 import { stats, steps, testimonials } from '../data/content'
 import { accentClasses, services } from '../data/services'
 
-export const Route = createFileRoute('/')({ component: HomePage })
 
 const tickerWords = [
   'Interior',
@@ -35,7 +36,8 @@ function Stars() {
   )
 }
 
-function HomePage() {
+export default function HomePage() {
+  usePageTitle(`${site.name} | Residential & Commercial Painters`)
   return (
     <>
       {/* Hero */}
@@ -180,8 +182,7 @@ function HomePage() {
               return (
                 <Link
                   key={service.id}
-                  to="/services/$serviceId"
-                  params={{ serviceId: service.id }}
+                  to={`/services/${service.id}`}
                   className={`reveal group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[32px] border-2 border-ink focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-teal ${layout} ${big ? 'md:min-h-[560px]' : ''}`}
                   style={{ transitionDelay: `${(index % 3) * 0.08}s` }}
                 >
@@ -240,7 +241,7 @@ function HomePage() {
               ))}
             </ul>
             <div className="mt-8">
-              <Link to="/contact" search={{ service: 'interior' }} className="btn-primary">
+              <Link to={`/contact?service=${'interior'}`} className="btn-primary">
                 Plan my home project
               </Link>
             </div>
@@ -260,8 +261,7 @@ function HomePage() {
             </ul>
             <div className="mt-8">
               <Link
-                to="/services/$serviceId"
-                params={{ serviceId: 'commercial' }}
+                to={`/services/${'commercial'}`}
                 className="btn border-2 border-ink bg-teal text-cream shadow-[4px_4px_0_#12262f]"
               >
                 Commercial services

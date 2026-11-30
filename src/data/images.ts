@@ -1,4 +1,4 @@
-/** Source photography lives in public/img. Always serve it through the Netlify Image CDN. */
+/** Source photography lives in public/img. Served directly as static files. */
 export const photos = {
   hero: '/img/hero.jpg',
   interior: '/img/interior.jpg',
@@ -14,25 +14,11 @@ export const photos = {
 
 export type PhotoKey = keyof typeof photos
 
-export function cdn(key: PhotoKey, width: number, height?: number) {
-  const params = new URLSearchParams({
-    url: photos[key],
-    w: String(width),
-    fm: 'webp',
-    q: '78',
-  })
-  if (height) {
-    params.set('h', String(height))
-    params.set('fit', 'cover')
-  }
-  return `/.netlify/images?${params.toString()}`
+/** Direct static path. Size arguments are kept for call-site compatibility. */
+export function cdn(key: PhotoKey, _width?: number, _height?: number) {
+  return photos[key]
 }
 
-export function srcSet(key: PhotoKey, widths: number[], ratio?: number) {
-  return widths
-    .map(
-      (w) =>
-        `${cdn(key, w, ratio ? Math.round(w * ratio) : undefined)} ${w}w`,
-    )
-    .join(', ')
+export function srcSet(_key: PhotoKey, _widths: number[], _ratio?: number) {
+  return undefined
 }

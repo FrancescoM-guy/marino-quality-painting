@@ -1,24 +1,12 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { usePageTitle } from '../components/usePageTitle'
 import { CtaBand } from '../components/SiteFooter'
 import { Eyebrow, PageHero, Photo, Sticker } from '../components/ui'
 import { stats, values } from '../data/content'
 import { site } from '../data/site'
 
-export const Route = createFileRoute('/about')({
-  head: () => ({
-    meta: [
-      { title: `About Us | ${site.name}` },
-      {
-        name: 'description',
-        content:
-          'Meet Marino Quality Painting: a friendly, fully insured crew of residential and commercial painters who obsess over prep and cleanup.',
-      },
-    ],
-  }),
-  component: AboutPage,
-})
 
-function AboutPage() {
+export default function AboutPage() {
+  usePageTitle(`About Us | ${site.name}`)
   return (
     <>
       <PageHero
